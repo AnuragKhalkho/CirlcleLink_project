@@ -1,0 +1,1233 @@
+/* Theme variables */
+:root {
+  --bg: #0b141a;
+  --bg-elev: #111b21;
+  --panel: #202c33;
+  --panel-2: #2a3942;
+  --text: #e9edef;
+  --text-dim: #c5ced3;
+  --muted: #8696a0;
+  --accent: #25d366;
+  --accent-2: #5be19a;
+  --danger: #f43f5e;
+  --shadow: 0 6px 24px rgba(0, 0, 0, .25);
+  --radius: 14px;
+}
+
+.light-theme {
+  --bg: #eef3f7;
+  --bg-elev: #ffffff;
+  --panel: #e8eef3;
+  --panel-2: #f3f6f9;
+  --text: #0b141a;
+  --text-dim: #1d2a32;
+  --muted: #5b6b75;
+  --accent: #1faa59;
+  --accent-2: #19c37d;
+  --danger: #e11d48;
+  --shadow: 0 8px 24px rgba(13, 32, 46, .08);
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+/* App container (sidebar + chat) */
+.ds-container {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 0;
+  background:
+    radial-gradient(1200px 600px at 100% -20%, rgba(37, 211, 102, .06), transparent 70%),
+    radial-gradient(900px 400px at -10% 120%, rgba(32, 44, 51, .25), transparent 70%);
+}
+
+@media (max-width: 960px) {
+  .ds-container {
+    grid-template-columns: 100%;
+  }
+}
+
+/* Theme toggle button styles */
+.ds-theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 84px;
+  z-index: 1000;
+  width: 56px;
+  height: 32px;
+  background: var(--panel);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  padding: 0 6px;
+  transition: background .2s ease;
+  border: none;
+}
+
+.ds-toggle-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+  color: white;
+  transform: translateX(0);
+  transition: transform .25s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.ds-theme-toggle .dark { 
+  transform: translateX(22px); 
+}
+
+.ds-toggle-icon {
+  position: absolute;
+  font-size: 12px;
+  color: var(--muted);
+  transition: opacity 0.2s ease;
+  z-index: 1;
+}
+
+.ds-toggle-sun { 
+  left: 10px; 
+}
+
+.ds-toggle-moon { 
+  right: 10px; 
+}
+
+/* Light theme adjustments */
+.light-theme .ds-theme-toggle {
+  background: var(--panel);
+}
+
+.light-theme .ds-toggle-thumb { 
+  background: var(--accent);
+}
+
+/* SIDEBAR */
+.ds-sidebar {
+  background: var(--bg-elev);
+  border-right: 1px solid color-mix(in oklab, var(--panel), transparent 50%);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.ds-sidebar-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid color-mix(in oklab, var(--panel), transparent 40%);
+}
+.ds-sidebar-header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+
+.ds-search-container {
+  padding: 12px 16px;
+  border-bottom: 1px solid color-mix(in oklab, var(--panel), transparent 40%);
+}
+.ds-search-box {
+  background: var(--panel-2);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+}
+.ds-search-box i { color: var(--muted); }
+.ds-search-box input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* Rooms */
+.ds-rooms-list {
+  overflow: auto;
+  padding: 8px 8px 16px;
+  scrollbar-gutter: stable;
+}
+.ds-room-item {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  margin: 6px 4px;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+  transition: background .15s ease, transform .1s ease;
+}
+.ds-room-item:hover { background: color-mix(in oklab, var(--panel-2), transparent 40%); }
+.ds-room-item.active { background: color-mix(in oklab, var(--panel-2), transparent 20%); }
+
+.ds-room-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in oklab, var(--panel-2), transparent 10%);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent), transparent 70%);
+}
+
+.ds-room-info { min-width: 0; }
+.ds-room-name {
+  font-weight: 600;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ds-room-desc {
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Create chat popup */
+.chat-popup-overlay {
+  position: fixed;
+  inset: 0;
+  backdrop-filter: blur(6px);
+  background: rgba(0,0,0,.3);
+  display: grid;
+  place-items: center;
+  z-index: 100;
+}
+.chat-popup {
+  width: min(520px, 92vw);
+  background: var(--bg-elev);
+  border: 1px solid color-mix(in oklab, var(--panel), transparent 40%);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.popup-header { padding: 18px 20px 0; }
+.popup-header h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+.popup-header p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.popup-content { padding: 12px 20px 4px; }
+.input-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.input-group label { font-size: 12px; color: var(--muted); }
+.room-input {
+  background: var(--panel-2);
+  border: 1px solid color-mix(in oklab, var(--panel), transparent 35%);
+  border-radius: 12px;
+  padding: 12px 40px 12px 12px;
+  color: var(--text);
+  outline: none;
+  font-size: 14px;
+}
+.room-input:focus {
+  border-color: color-mix(in oklab, var(--accent), transparent 40%);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent), transparent 85%);
+}
+.input-icon {
+  position: absolute;
+  right: 14px;
+  top: 38px;
+  color: var(--muted);
+}
+.character-count {
+  position: absolute;
+  right: 12px;
+  bottom: -18px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.popup-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 20px 20px;
+}
+.btn {
+  border: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-cancel { background: var(--panel-2); color: var(--text); }
+.btn-create { background: var(--accent); color: #fff; }
+.btn-create:hover { filter: brightness(1.05); }
+
+/* CHAT AREA - FIXED MESSAGE BOX POSITION */
+.ds-chat-area {
+  background: radial-gradient(1200px 600px at 100% -20%, rgba(37, 211, 102, .06), transparent 70%);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  border-bottom: 1px solid color-mix(in oklab, var(--panel), transparent 40%);
+  background: var(--bg-elev);
+  flex-shrink: 0;
+}
+.ds-chat-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+.ds-chat-status {
+  font-size: 12px;
+  color: var(--muted);
+}
+.ds-chat-actions { display: flex; align-items: center; gap: 10px; }
+
+.ds-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  background-size: 20px 20px;
+  position: relative;
+}
+
+.ds-message {
+  max-width: min(68%, 560px);
+  margin: 10px 0;
+  display: grid;
+  gap: 6px;
+}
+.ds-message .ds-message-bubble {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--panel-2);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  word-wrap: break-word;
+}
+.ds-message .ds-message-time {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ds-message.self { 
+  align-self: flex-end; 
+  text-align: right; 
+}
+.ds-message.self .ds-message-bubble {
+  background: color-mix(in oklab, var(--accent), transparent 85%);
+  outline: 1px solid color-mix(in oklab, var(--accent), transparent 70%);
+}
+.ds-message.other { align-self: flex-start; }
+
+/* Chat input - FIXED POSITION */
+.ds-chat-input {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--bg-elev);
+  border-top: 1px solid color-mix(in oklab, var(--panel), transparent 40%);
+  flex-shrink: 0;
+}
+.ds-input-actions { display: flex; align-items: center; gap: 10px; }
+
+.ds-message-input {
+  flex: 1;
+  background: var(--panel-2);
+  border: 1px solid color-mix(in oklab, var(--panel), transparent 35%);
+  border-radius: 999px;
+  padding: 12px 16px;
+  color: var(--text);
+  outline: none;
+  font-size: 14px;
+}
+.ds-message-input:focus {
+  border-color: color-mix(in oklab, var(--accent), transparent 40%);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent), transparent 85%);
+}
+
+.ds-send-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform .06s ease;
+  flex-shrink: 0;
+}
+.ds-send-button:active { transform: translateY(1px) scale(.98); }
+
+/* Utility */
+* { box-sizing: border-box; }
+a { color: inherit; }
+
+/* Scrollbar styling */
+.ds-chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+.ds-chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ds-chat-messages::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--muted), transparent 70%);
+  border-radius: 3px;
+}
+.ds-chat-messages::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Ensure proper mobile responsiveness */
+@media (max-width: 768px) {
+  .ds-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .ds-sidebar {
+    display: none;
+  }
+  
+  .ds-chat-area {
+    width: 100%;
+  }
+  
+  .ds-theme-toggle {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+/* Animation for messages */
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ds-message {
+  animation: messageSlideIn 0.3s ease-out;
+}
+
+/* User Info Section */
+.ds-user-info {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid color-mix(in oklab, var(--panel), transparent 40%);
+  background: var(--panel-2);
+}
+
+.ds-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--accent), transparent 85%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  margin-right: 12px;
+  overflow: hidden;
+}
+
+.ds-user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-user-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-user-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-user-status {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Logout Buttons */
+.ds-logout-btn,
+.logout-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-logout-btn:hover,
+.logout-btn:hover {
+  background: color-mix(in oklab, var(--danger), transparent 90%);
+  color: var(--danger);
+}
+
+.ds-logout-btn {
+  width: 32px;
+  height: 32px;
+}
+
+.logout-btn {
+  width: 36px;
+  height: 36px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .ds-user-info {
+    padding: 12px 16px;
+  }
+  
+  .ds-user-avatar {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .ds-user-name {
+    font-size: 13px;
+  }
+  
+  .ds-user-status {
+    font-size: 11px;
+  }
+}
+
+/* Sidebar Header with Profile and Logout */
+.ds-sidebar-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid color-mix(in oklab, var(--panel), transparent 40%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ds-sidebar-header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  flex: 1;
+}
+
+.ds-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ds-user-profile {
+  display: flex;
+  align-items: center;
+}
+
+.ds-profile-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--accent), transparent 85%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  overflow: hidden;
+  border: 2px solid color-mix(in oklab, var(--accent), transparent 70%);
+}
+
+.ds-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-logout-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+.ds-logout-btn:hover {
+  background: color-mix(in oklab, var(--danger), transparent 90%);
+  color: var(--danger);
+}
+
+
+.ds-user-info {
+  display: none;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .ds-sidebar-header {
+    padding: 14px 16px;
+  }
+  
+  .ds-sidebar-header h1 {
+    font-size: 16px;
+  }
+  
+  .ds-profile-avatar {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .ds-logout-btn {
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+  }
+}
+/* Sidebar Header with Profile */
+.ds-sidebar-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid color-mix(in oklab, var(--panel), transparent 40%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+}
+
+.ds-sidebar-header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  flex: 1;
+}
+
+.ds-header-actions {
+  display: flex;
+  align-items: center;
+}
+
+.ds-user-profile {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.ds-user-profile:hover {
+  transform: scale(1.05);
+}
+
+.ds-profile-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--accent), transparent 85%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  overflow: hidden;
+  border: 2px solid color-mix(in oklab, var(--accent), transparent 70%);
+  transition: border-color 0.2s ease;
+}
+
+.ds-user-profile:hover .ds-profile-avatar {
+  border-color: color-mix(in oklab, var(--accent), transparent 40%);
+}
+
+.ds-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Profile Dropdown */
+.ds-profile-dropdown {
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  background: var(--bg-elev);
+  border: 1px solid color-mix(in oklab, var(--panel), transparent 40%);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  z-index: 1000;
+  min-width: 250px;
+  overflow: hidden;
+  animation: dropdownSlide 0.2s ease-out;
+}
+
+@keyframes dropdownSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ds-dropdown-header {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel-2);
+}
+
+.ds-dropdown-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--accent), transparent 85%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  overflow: hidden;
+  border: 2px solid color-mix(in oklab, var(--accent), transparent 70%);
+}
+
+.ds-dropdown-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-dropdown-user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-dropdown-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-dropdown-email {
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.ds-dropdown-divider {
+  height: 1px;
+  background: color-mix(in oklab, var(--panel), transparent 40%);
+  margin: 0;
+}
+
+.ds-dropdown-item {
+  width: 100%;
+  padding: 14px 20px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.2s ease;
+  font-size: 14px;
+}
+
+.ds-dropdown-item:hover {
+  background: color-mix(in oklab, var(--danger), transparent 90%);
+  color: var(--danger);
+}
+
+.ds-dropdown-item i {
+  width: 16px;
+  text-align: center;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .ds-sidebar-header {
+    padding: 14px 16px;
+  }
+  
+  .ds-sidebar-header h1 {
+    font-size: 16px;
+  }
+  
+  .ds-profile-avatar {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .ds-profile-dropdown {
+    top: 60px;
+    right: 16px;
+    min-width: 220px;
+  }
+  
+  .ds-dropdown-header {
+    padding: 16px;
+  }
+  
+  .ds-dropdown-avatar {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .ds-dropdown-name {
+    font-size: 13px;
+  }
+  
+  .ds-dropdown-email {
+    font-size: 11px;
+  }
+  
+  .ds-dropdown-item {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+}
+/* Profile Modal Overlay */
+.ds-profile-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ds-profile-modal {
+  background: var(--bg-elev);
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  position: relative;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.ds-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-modal-close:hover {
+  background: color-mix(in oklab, var(--panel), transparent 60%);
+  color: var(--text);
+}
+
+.ds-modal-avatar {
+  margin-bottom: 24px;
+}
+
+.ds-modal-avatar img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid color-mix(in oklab, var(--accent), transparent 70%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.ds-modal-avatar-placeholder {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--accent), transparent 85%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  border: 4px solid color-mix(in oklab, var(--accent), transparent 70%);
+  font-size: 48px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  margin: 0 auto;
+}
+
+.ds-modal-user-info {
+  margin-bottom: 24px;
+}
+
+.ds-modal-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 8px 0;
+}
+
+.ds-modal-email {
+  font-size: 16px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.ds-modal-divider {
+  height: 1px;
+  background: color-mix(in oklab, var(--panel), transparent 40%);
+  margin: 24px 0;
+}
+
+.ds-modal-logout-btn {
+  width: 100%;
+  padding: 16px 24px;
+  background: color-mix(in oklab, var(--danger), transparent 90%);
+  border: 2px solid color-mix(in oklab, var(--danger), transparent 70%);
+  border-radius: 12px;
+  color: var(--danger);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.ds-modal-logout-btn:hover {
+  background: color-mix(in oklab, var(--danger), transparent 80%);
+  border-color: color-mix(in oklab, var(--danger), transparent 50%);
+  transform: translateY(-2px);
+}
+
+.ds-modal-logout-btn:active {
+  transform: translateY(0);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .ds-profile-modal {
+    padding: 32px 24px;
+    max-width: 320px;
+  }
+  
+  .ds-modal-avatar img {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .ds-modal-avatar-placeholder {
+    width: 100px;
+    height: 100px;
+    font-size: 40px;
+  }
+  
+  .ds-modal-name {
+    font-size: 20px;
+  }
+  
+  .ds-modal-email {
+    font-size: 14px;
+  }
+  
+  .ds-modal-logout-btn {
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+  
+  .ds-modal-close {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ds-profile-modal {
+    padding: 24px 20px;
+    max-width: 280px;
+  }
+  
+  .ds-modal-avatar img {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .ds-modal-avatar-placeholder {
+    width: 80px;
+    height: 80px;
+    font-size: 32px;
+  }
+  
+  .ds-modal-name {
+    font-size: 18px;
+  }
+  
+  .ds-modal-email {
+    font-size: 13px;
+  }
+  
+  .ds-modal-logout-btn {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
+/* Search Container */
+.ds-search-container {
+  padding: 16px;
+  border-bottom: 1px solid color-mix(in oklab, var(--panel), transparent 40%);
+  background: var(--bg-elev);
+}
+
+.ds-search-box {
+  position: relative;
+  background: var(--panel-2);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  transition: all 0.2s ease;
+}
+
+.ds-search-box:focus-within {
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent), transparent 60%);
+}
+
+.ds-search-box i {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.ds-search-input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text);
+  font-size: 14px;
+  padding: 12px 0;
+  width: 100%;
+}
+
+.ds-search-input::placeholder {
+  color: var(--muted);
+}
+
+.ds-search-clear {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.ds-search-clear:hover {
+  background: color-mix(in oklab, var(--panel), transparent 60%);
+  color: var(--text);
+}
+
+/* Search Results Info */
+.ds-search-results-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: color-mix(in oklab, var(--panel-2), transparent 50%);
+  border-bottom: 1px solid color-mix(in oklab, var(--panel), transparent 40%);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ds-clear-search {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.ds-clear-search:hover {
+  background: color-mix(in oklab, var(--accent), transparent 90%);
+}
+
+/* No Results Message */
+.ds-no-results {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+}
+
+.ds-no-results i {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.ds-no-results p {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+}
+
+.ds-try-again {
+  background: color-mix(in oklab, var(--accent), transparent 90%);
+  border: 1px solid color-mix(in oklab, var(--accent), transparent 70%);
+  color: var(--accent);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.ds-try-again:hover {
+  background: color-mix(in oklab, var(--accent), transparent 80%);
+}
+
+/* Search highlight animation */
+@keyframes searchHighlight {
+  0% { background-color: transparent; }
+  50% { background-color: color-mix(in oklab, var(--accent), transparent 90%); }
+  100% { background-color: transparent; }
+}
+
+.ds-room-item:has(.ds-room-name:contains-match) {
+  animation: searchHighlight 1s ease;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .ds-search-container {
+    padding: 12px;
+  }
+  
+  .ds-search-results-info {
+    padding: 10px 12px;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  
+  .ds-no-results {
+    padding: 30px 16px;
+  }
+  
+  .ds-no-results i {
+    font-size: 36px;
+  }
+}
